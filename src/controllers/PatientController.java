@@ -27,7 +27,7 @@ public class PatientController {
     @Url(value = "/edit", method = "GET")
     public ModAndView edit(ApplicationContext ctx, Integer id) {
         PatientService service = getPatientService(ctx);
-        Patient patient = (id != null) ? service.getById(id) : new Patient();
+        Patient patient = (id != null && id > 0) ? service.getById(id) : new Patient();
         if (patient == null) {
             patient = new Patient();
         }
@@ -48,6 +48,9 @@ public class PatientController {
     @Url(value = "/save", method = "POST")
     public ModAndView save(ApplicationContext ctx, Patient patient) {
         PatientService service = getPatientService(ctx);
+        if (patient.getId() != null && patient.getId() <= 0) {
+            patient.setId(null);
+        }
         service.save(patient);
 
         ModAndView mv = new ModAndView("liste");
@@ -56,10 +59,10 @@ public class PatientController {
         return mv;
     }
 
-    @Url(value = "/delete", method = "POST")
+    @Url(value = "/delete", method = "GET")
     public ModAndView delete(ApplicationContext ctx, Integer id) {
         PatientService service = getPatientService(ctx);
-        if (id != null) {
+        if (id != null && id > 0) {
             service.delete(id);
         }
 
@@ -68,5 +71,4 @@ public class PatientController {
         mv.addItem("message", "patientDeleted");
         return mv;
     }
-
 }

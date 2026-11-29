@@ -1,61 +1,49 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-    <%@ page import="models.Patient" %>
-        <% String ctx=request.getContextPath(); Patient patient=(Patient) request.getAttribute("patient"); if
-            (patient==null) { patient=new Patient(); } boolean isEdit=patient.getId()> 0;
-            %>
-            <!DOCTYPE html>
-            <html lang="fr">
+<%@ page import="models.Patient" %>
+<%
+    String ctx = request.getContextPath();
+    Patient patient = (Patient) request.getAttribute("patient");
+    if (patient == null) {
+        patient = new Patient();
+    }
+    boolean isEdit = patient.getId() != null && patient.getId() > 0;
+%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title><%= isEdit ? "Modifier patient" : "Nouveau patient" %></title>
+</head>
+<body>
+    <h2><%= isEdit ? "Modifier un patient" : "Ajouter un patient" %></h2>
 
-            <head>
-                <meta charset="UTF-8">
-                <title>
-                    <%= isEdit ? "Modifier un patient" : "Nouveau patient" %> - Hôpital
-                </title>
-            </head>
+    <form action="<%= ctx %>/save" method="post">
+        <% if (isEdit) { %>
+            <input type="hidden" name="id" value="<%= patient.getId() %>">
+        <% } %>
 
-            <body>
-                <h1>
-                    <%= isEdit ? "Modifier le patient #" + patient.getId() : "Ajouter un patient" %>
-                </h1>
+        <p>
+            <label>Nom :</label><br>
+            <input type="text" name="nom" value="<%= patient.getNom() != null ? patient.getNom() : "" %>" required>
+        </p>
 
-                <form action="<%= ctx %>/save" method="post">
-                    <% if (isEdit) { %>
-                        <input type="hidden" name="id" value="<%= patient.getId() %>">
-                        <% } %>
+        <p>
+            <label>Prénom :</label><br>
+            <input type="text" name="prenom" value="<%= patient.getPrenom() != null ? patient.getPrenom() : "" %>" required>
+        </p>
 
-                            <div>
-                                <label for="nom">Nom :</label><br>
-                                <input type="text" id="nom" name="nom"
-                                    value="<%= patient.getNom() != null ? patient.getNom() : "" %>" required>
-                            </div>
-                            <br>
+        <p>
+            <label>Âge :</label><br>
+            <input type="text" name="age" value="<%= patient.getAge() != null ? patient.getAge() : "" %>">
+        </p>
 
-                            <div>
-                                <label for="prenom">Prénom :</label><br>
-                                <input type="text" id="prenom" name="prenom"
-                                    value="<%= patient.getPrenom() != null ? patient.getPrenom() : "" %>" required>
-                            </div>
-                            <br>
+        <p>
+            <label>Téléphone :</label><br>
+            <input type="text" name="telephone" value="<%= patient.getTelephone() != null ? patient.getTelephone() : "" %>">
+        </p>
 
-                            <div>
-                                <label for="age">Âge :</label><br>
-                                <input type="number" id="age" name="age"
-                                    value="<%= patient.getAge() != null ? patient.getAge() : "" %>">
-                            </div>
-                            <br>
-
-                            <div>
-                                <label for="telephone">Téléphone :</label><br>
-                                <input type="text" id="telephone" name="telephone"
-                                    value="<%= patient.getTelephone() != null ? patient.getTelephone() : "" %>">
-                            </div>
-                            <br>
-
-                            <button type="submit">
-                                <%= isEdit ? "Mettre à jour" : "Enregistrer" %>
-                            </button>
-                            <a href="<%= ctx %>/list">Annuler</a>
-                </form>
-            </body>
-
-            </html>
+        <button type="submit">Enregistrer</button>
+        <a href="<%= ctx %>/list">Annuler</a>
+    </form>
+</body>
+</html>

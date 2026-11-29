@@ -6,32 +6,33 @@ import repository.PatienRepository;
 
 public class PatientService {
 
-    private PatienRepository patienRepository;
+    private final PatienRepository repository;
 
-    public PatientService() {
-    }
-
-    public PatientService(PatienRepository patienRepository) {
-        this.patienRepository = patienRepository;
-    }
-
-    public void setPatientRepository(PatienRepository patienRepository) {
-        this.patienRepository = patienRepository;
+    public PatientService(PatienRepository repository) {
+        this.repository = repository;
     }
 
     public List<Patient> getAll() {
-        return patienRepository.findAll();
+        return repository.findAll();
     }
 
     public Patient getById(Integer id) {
-        return patienRepository.findById(id).orElse(null);
+        if (id == null || id <= 0) {
+            return null;
+        }
+        return repository.findById(id).orElse(null);
     }
 
     public Patient save(Patient patient) {
-        return patienRepository.save(patient);
+        if (patient != null && patient.getId() != null && patient.getId() <= 0) {
+            patient.setId(null);
+        }
+        return repository.save(patient);
     }
 
     public void delete(Integer id) {
-        patienRepository.deleteById(id);
+        if (id != null && id > 0 && repository.existsById(id)) {
+            repository.deleteById(id);
+        }
     }
 }
