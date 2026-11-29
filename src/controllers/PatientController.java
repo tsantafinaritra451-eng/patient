@@ -1,9 +1,15 @@
 package controllers;
 
+import java.util.List;
+
+import javax.annotation.processing.SupportedAnnotationTypes;
+
 import org.springframework.context.ApplicationContext;
 
 import mg.itu.tsanta.annotation.Controller;
 import mg.itu.tsanta.annotation.Url;
+import mg.itu.tsanta.annotation.Api;
+
 import models.Patient;
 import presentation.ModAndView;
 import repository.PatienRepository;
@@ -71,4 +77,12 @@ public class PatientController {
         mv.addItem("message", "patientDeleted");
         return mv;
     }
+
+    @Url(value = "/api/patients", method = "GET")
+    @Api
+    public List<Patient> getAll(ApplicationContext ctx) {
+        PatientService service = getPatientService(ctx);
+        return service.getAll();
+    }
+
 }
