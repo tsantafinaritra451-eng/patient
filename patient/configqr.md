@@ -46,3 +46,9 @@ Tester l'ajout d'un nouveau patient
     tail -n 10 /home/tsanta/Documents/S4/webDynamique/qr-service/qr.log
 
     Assure-toi que le nouveau dossier/fichier reste lisible par Apache (www-data) : chmod -R a+rX /home/tsanta/Documents/S4/webDynamique/cdn
+
+
+    chmod -R a+rX /home/tsanta/Documents/S4/webDynamique/cdn
+
+    php generate_qr.php
+ls -la /home/tsanta/Documents/S4/webDynamique/cdn/patient/*/qrcode/*.png

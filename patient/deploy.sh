@@ -2,7 +2,7 @@
 
 # Chemins
 FRAMEWORK_DIR="/home/tsanta/Documents/S4/webDynamique/MyFramework"
-TESTWEB_DIR="/home/tsanta/Documents/S4/webDynamique/patientGit"
+TESTWEB_DIR="/home/tsanta/Documents/S4/webDynamique/patientGit/patient"
 TOMCAT_WEBAPPS="/home/tsanta/tomcat/webapps"
 
 echo "Arrêt de Tomcat..."
